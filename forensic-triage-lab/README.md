@@ -1,136 +1,57 @@
 # Forensic Triage Lab
 
-[![Forensic Triage Lab Validation](https://github.com/MJPhelps86/project-json/actions/workflows/forensic-triage.yml/badge.svg)](https://github.com/MJPhelps86/project-json/actions/workflows/forensic-triage.yml)
+[![Forensic Triage Lab Validation](https://github.com/MJPhelps86/project-json/actions/workflows/forensic-triage.yml/badge.svg?branch=main)](https://github.com/MJPhelps86/project-json/actions/workflows/forensic-triage.yml)
 
-**Project Json | Digital Forensics & Incident Response**
+Three failed logins, a successful sign-in, then a privilege change four minutes later. What would you check before calling it an incident?
 
-## Executive Summary
+This offline Python lab reconstructs that sequence from nine synthetic events. It flags two leads, links each finding to its source records, and documents alternative explanations. The evidence leaves one important question open. Was the privilege change authorized?
 
-The Forensic Triage Lab is a Python-based cybersecurity project
-designed to demonstrate evidence integrity verification,
-authentication-event analysis, incident triage, and reproducible
-forensic investigations.
+[Read the investigation](docs/case-report.md) · [Inspect the code](src/forensic_triage/core.py) · [Review the tests](tests/test_core.py) · [See the contributions](docs/contributions.md)
 
-The project emphasizes evidence-based decision-making, investigative
-accuracy, and the distinction between suspicious activity and
-confirmed security incidents.
+## What the evidence shows
 
-## Core Capabilities
-
-- SHA-256 evidence integrity verification
-- Authentication-event correlation
-- Suspicious login pattern identification
-- Privilege-change detection
-- UTC timestamp normalization
-- Automated evidence validation
-- Structured JSON and Markdown reporting
-- Cross-platform automated testing
-
-## Technical Environment
-
-| Component | Technology |
-|---|---|
-| Programming Language | Python |
-| Tested Versions | 3.11 and 3.12 |
-| Operating Systems | Windows and Ubuntu Linux |
-| Evidence Format | JSONL |
-| Integrity Verification | SHA-256 |
-| Continuous Integration | GitHub Actions |
-| External Dependencies | None |
-
-## Validation Results
-
-| Validation Metric | Result |
-|---|---|
-| Automated Test Cases | 12 |
-| Testing Environments | 4 |
-| Synthetic Events Analyzed | 9 |
-| Investigative Findings | 2 |
-| Cross-Platform Validation | Passed |
-
-View the [automated validation history](https://github.com/MJPhelps86/project-json/actions/workflows/forensic-triage.yml).
-
-## Investigation Methodology
-
-1. Verify evidence integrity.
-2. Validate evidence structure and required fields.
-3. Normalize timestamps.
-4. Reconstruct the event timeline.
-5. Correlate authentication activity.
-6. Identify suspicious privilege changes.
-7. Evaluate alternative explanations.
-8. Document findings and investigative limitations.
-
-## Detection Rules
-
-| Rule ID | Detection | Severity |
+| Finding | Evidence | Interpretation |
 |---|---|---|
-| FT-001 | Repeated authentication failures followed by success | Medium |
-| FT-002 | Privilege change following a flagged login | High |
+| FT-001 · Medium | E001–E004 | Three failed attempts within ten minutes preceded a successful sign-in. A legitimate user could have mistyped a password. |
+| FT-002 · High | E004–E005 | The same account, host and source appear in a privilege change four minutes later. Check the approval record and affected privileges. |
+| Comparison | E006–E008 | A different account had just one failure before success. This sequence falls below the alert threshold. |
 
-## Investigation Documentation
+The analyzer checks the input against a SHA-256 manifest, rejects duplicate IDs and timestamps without time zones, and orders events in UTC. A matching digest establishes agreement with the supplied manifest. It cannot establish who collected the records or whether the manifest itself is trustworthy.
 
-- [Technical Case Report](./docs/case-report.md)
-- [Detection Rules](./docs/rules.md)
-- [Synthetic Evidence](./evidence/)
-- [Python Source Code](./src/forensic_triage/)
-- [Automated Tests](./tests/)
-- [Sample Investigation Report](./examples/reproduced/report.md)
-- [Machine-Readable Findings](./examples/reproduced/report.json)
+## Reproduce the case
 
-## Reproduce the Investigation
+Run these commands from the forensic-triage-lab folder using Python 3.11 or 3.12. The lab uses only the Python standard library. Choose a new output directory for each run.
 
-From the forensic-triage-lab directory, execute the following
-commands in Windows PowerShell.
+### Windows PowerShell
 
 ```powershell
 $env:PYTHONPATH = "src"
-
 py -m unittest discover -s tests -v
-
 py -m forensic_triage evidence/auth_events.jsonl --manifest evidence/manifest.json --out run-output
+Get-Content run-output/report.md
 ```
 
-Use a new output directory for subsequent investigations.
+### Linux
 
-## Ethical and Investigative Standards
+```bash
+export PYTHONPATH=src
+python3 -m unittest discover -s tests -v
+python3 -m forensic_triage evidence/auth_events.jsonl --manifest evidence/manifest.json --out run-output
+cat run-output/report.md
+```
 
-All evidence is synthetic and developed for educational and
-defensive cybersecurity purposes.
+Expect 12 tests, nine events and two alerts. Compare the generated [Markdown](examples/reproduced/report.md) and [JSON](examples/reproduced/report.json) reports with the examples.
 
-No confidential employer information, customer records,
-production credentials, or unauthorized system access is involved.
+## Validation and scope
 
-Detection results represent investigative leads requiring
-corroboration. Hash verification alone does not establish
-evidence authenticity or chain of custody.
+[GitHub Actions](../.github/workflows/forensic-triage.yml) runs the tests and reproduces the case on Ubuntu and Windows with Python 3.11 and 3.12. All four jobs passed in run #2 at commit 3d7c885.
 
-## Development Transparency
+The input is synthetic JSONL. The lab does not collect live data or parse native Windows EVTX files. The [rules](docs/rules.md) use exact matches and fixed time windows. Missing events and shared accounts can affect the results. No employer or customer information is included.
 
-This project was developed with AI assistance and uses automated
-testing to support reproducibility and technical validation.
+## Maintainer
 
-## Future Development
+**Michael Phelps** · U.S. Army veteran · IT and cybersecurity
 
-- Windows Event Log integration
-- Expanded forensic correlation rules
-- PowerShell evidence collection
-- Automated investigation timelines
-- False-positive evaluation
-- AI-assisted investigative reasoning
+I start with what the evidence supports, look for another explanation, and document what would change my assessment.
 
-## Project Maintainer
-
-**Michael Phelps**
-
-Cybersecurity & IT Professional | U.S. Army Veteran
-
-Focused on digital forensics, incident response, cybersecurity automation, and ethical AI development.
-
-My investigative approach is grounded in questioning assumptions, validating evidence, identifying inconsistencies, and adapting conclusions as new information becomes available.
-
-I believe technology should strengthen human judgment without replacing accountability.
-
-**Progress, not perfection.**
-
-[Project Json](https://github.com/MJPhelps86/project-json)
+AI assisted with the initial implementation, test suite and documentation. The [contribution record](docs/contributions.md) separates repository work from automated and local verification.
