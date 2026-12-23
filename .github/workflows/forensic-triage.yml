@@ -1,0 +1,41 @@
+name: Forensic Triage Lab Validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+
+    defaults:
+      run:
+        working-directory: forensic-triage-lab
+
+    env:
+      PYTHONPATH: src
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Run forensic validation tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Reproduce forensic investigation
+        run: python -m forensic_triage evidence/auth_events.jsonl --manifest evidence/manifest.json --out run-output
