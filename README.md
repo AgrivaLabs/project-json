@@ -1,84 +1,77 @@
-# Project Json
+# Forensic Triage Lab
 
-**Project Json** is a cybersecurity-focused AI reasoning framework designed to assist with threat analysis, automation, and digital forensics workflows.
+A small, reproducible, offline digital-forensics and incident-response portfolio lab. It validates the integrity of a synthetic event export, normalizes timestamps to UTC for correlation, identifies two authentication-related patterns, and generates structured JSON and human-readable reports.
 
----
+**Scope:** fabricated training events only. No employer records, customer information, real credentials, live targets, malware, or network interaction. The rules surface investigative leads, not confirmed compromise.
 
-## Overview
+## What this demonstrates
 
-Project Json explores how AI reasoning systems can assist cybersecurity professionals by analyzing structured data, identifying potential threats, and supporting investigation workflows.
+- Python programming with only the standard library
+- SHA-256 verification of exact input bytes
+- Evidence parsing, schema checks, duplicate-ID rejection and UTC normalization
+- Deterministic security-event correlation across user, host and source
+- Negative tests, boundary tests and integrity-failure handling
+- A documented case narrative, competing explanations and limitations
 
-The system is designed around the concept of **structured reasoning**, similar to how JSON structures information for machines.
+## Run locally
 
----
+Python 3.11+ is the intended baseline. Tests were executed on Python 3.12 in the build environment; Windows and Python 3.11 CI are configured but not yet executed remotely.
 
-## Goals
+### Windows PowerShell
 
-The goal of Project Json is to build tools that support:
+From the repository root:
 
-- Threat detection
-- Security log analysis
-- Digital forensics workflows
-- Cybersecurity automation
-- AI-assisted decision making
+```powershell
+py --version
+$env:PYTHONPATH = "src"
+py -m unittest discover -s tests -v
+py -m forensic_triage evidence/auth_events.jsonl --manifest evidence/manifest.json --out run-output
+Get-Content run-output/report.md
+Get-FileHash evidence/auth_events.jsonl -Algorithm SHA256
+```
 
----
+If the Python launcher `py` is unavailable but `python` works, substitute `python`. Choose a fresh output folder on subsequent runs; the CLI refuses to overwrite existing folders.
 
-## Planned Components
+### Linux/macOS
 
-Future modules will include:
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+PYTHONPATH=src python3 -m forensic_triage evidence/auth_events.jsonl --manifest evidence/manifest.json --out run-output
+cat run-output/report.md
+```
 
-- **Reasoning Engine** – analyze events and security signals  
-- **Memory Manager** – track investigation context  
-- **Threat Analyzer** – detect suspicious patterns in logs  
-- **Automation Tools** – assist security operations tasks  
+No third-party Python dependencies are needed.
 
----
+## Results on the packaged synthetic case
 
-## Example Use Cases
+| Metric | Result |
+|---|---:|
+| Parsed events | 9 |
+| Medium-severity alerts | 1 |
+| High-severity alerts | 1 |
+| Automated tests passed | 12 |
 
-- Detecting suspicious login attempts
-- Parsing and analyzing security logs
-- Supporting incident response investigations
-- Automating cybersecurity analysis workflows
+- **FT-001:** repeated authentication failures followed by a successful login (E001–E004).
+- **FT-002:** privilege change shortly after the flagged login (E004–E005).
 
----
+The second sequence is prioritized for review. The data is intentionally insufficient to establish whether activity was malicious.
 
-## Technology Stack
+## Repository map
 
-Initial development will focus on:
+| Path | Purpose |
+|---|---|
+| `src/forensic_triage/` | Analyzer, CLI, hashing and reporting |
+| `evidence/` | Synthetic JSONL input and SHA-256 manifest |
+| `tests/` | Automated behavioral and integrity tests |
+| `examples/reproduced/` | Actual generated Markdown and JSON reports |
+| `docs/case-report.md` | Investigation narrative and recommended follow-up |
+| `docs/rules.md` | Detection assumptions, fields and limitations |
+| `docs/publishing-checklist.md` | Step-by-step portfolio setup and publication |
+| `docs/development-disclosure.md` | Transparent provenance and personal validation tasks |
+| `.github/workflows/tests.yml` | Proposed GitHub Actions test configuration |
 
-- Python
-- Data analysis tools
-- AI reasoning models
-- Security automation scripts
+## Design choices and limitations
 
----
+The events are normalized JSONL, not direct Windows EVTX records or a disk image. The manifest is untrusted if an adversary can alter both it and the input; a matching hash alone is not origin authentication or a real chain of custody. Preserve the original input and a separately trusted manifest during real authorized work. The program loads its input into memory; it is not designed for large-scale production logs. The rules use exact correlation keys and strict temporal order and do not distinguish approved administrative changes from malicious events.
 
-## Cybersecurity + AI Development Philosophy
-
-Project Json is built around a **security-first engineering mindset** combined with AI-assisted analysis. Rather than focusing only on functionality, the project emphasizes resilience, automation, and investigative capability.
-
-### Security-First Coding
-Security considerations are integrated into the development process from the beginning. This includes strong input validation, careful handling of sensitive data, and minimizing potential attack surfaces.
-
-### Automation Tools
-Automation reduces repetitive security tasks and enables faster analysis. Scripts and tools are designed to assist with log processing, threat detection, and security operations workflows.
-
-### Defensive Programming
-Code is written with the assumption that inputs may be unreliable or malicious. Systems prioritize stability through strong error handling, validation checks, and graceful failure handling.
-
-### AI-Assisted Analysis
-Artificial intelligence techniques are explored to support cybersecurity workflows such as anomaly detection, threat classification, and pattern recognition within security data.
-
-### Digital Forensics Support
-Project Json aims to support investigative workflows by providing tools for artifact analysis, log parsing, and correlation of security events.
-
----
-
-The combination of **cybersecurity engineering and AI-driven analysis** represents a powerful and increasingly valuable approach to modern security operations.
-
-## Author
-
-Michael Phelps  
-Cybersecurity | AI | Digital Forensics
+The project is a starter lab prepared with AI assistance. Before presenting it as your own work, complete the personal validation tasks in `docs/development-disclosure.md`, document your actual contributions, and review every finding. No open-source license is selected in this starter; the repository owner should decide and add one before inviting reuse or contribution.
