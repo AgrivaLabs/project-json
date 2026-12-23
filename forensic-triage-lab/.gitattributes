@@ -1,0 +1,4 @@
+# Preserve exact evidence bytes across Windows and Linux checkouts.
+evidence/*.jsonl -text
+*.py text eol=lf
+*.md text eol=lf
