@@ -1,9 +1,0 @@
-{"event_id":"E001","timestamp":"2026-01-15T10:00:00Z","kind":"login_failure","user":"lab-analyst","host":"LAB-WS01","source":"192.0.2.10"}
-{"event_id":"E002","timestamp":"2026-01-15T10:01:00Z","kind":"login_failure","user":"lab-analyst","host":"LAB-WS01","source":"192.0.2.10"}
-{"event_id":"E003","timestamp":"2026-01-15T10:02:00Z","kind":"login_failure","user":"lab-analyst","host":"LAB-WS01","source":"192.0.2.10"}
-{"event_id":"E004","timestamp":"2026-01-15T10:04:00Z","kind":"login_success","user":"lab-analyst","host":"LAB-WS01","source":"192.0.2.10"}
-{"event_id":"E005","timestamp":"2026-01-15T10:08:00Z","kind":"privilege_change","user":"lab-analyst","host":"LAB-WS01","source":"192.0.2.10"}
-{"event_id":"E006","timestamp":"2026-01-15T10:09:00Z","kind":"login_failure","user":"lab-admin","host":"LAB-WS02","source":"198.51.100.12"}
-{"event_id":"E007","timestamp":"2026-01-15T10:10:00Z","kind":"login_success","user":"lab-admin","host":"LAB-WS02","source":"198.51.100.12"}
-{"event_id":"E008","timestamp":"2026-01-15T10:12:00Z","kind":"privilege_change","user":"lab-admin","host":"LAB-WS02","source":"198.51.100.12"}
-{"event_id":"E009","timestamp":"2026-01-15T10:20:00Z","kind":"session_end","user":"lab-analyst","host":"LAB-WS01","source":"192.0.2.10"}
