@@ -1,6 +1,8 @@
 # Project Json
 
-**Project Json** is a cybersecurity-focused AI reasoning framework designed to assist with threat analysis, automation, and digital forensics workflows.
+[![Forensic Triage Lab Validation](https://github.com/MJPhelps86/project-json/actions/workflows/forensic-triage.yml/badge.svg)](https://github.com/MJPhelps86/project-json/actions/workflows/forensic-triage.yml)
+
+**Featured Project:** [Forensic Triage Lab](./forensic-triage-lab) **Project Json** is a cybersecurity-focused AI reasoning framework designed to assist with threat analysis, automation, and digital forensics workflows.
 
 ---
 
