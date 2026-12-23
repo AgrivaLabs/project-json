@@ -123,9 +123,14 @@ testing to support reproducibility and technical validation.
 
 **Michael Phelps**
 
-U.S. Army Veteran  
-B.S. Information Management and Technology  
-Information Security Management Concentration  
-Syracuse University
+Cybersecurity & IT Professional | U.S. Army Veteran
+
+Focused on digital forensics, incident response, cybersecurity automation, and ethical AI development.
+
+My investigative approach is grounded in questioning assumptions, validating evidence, identifying inconsistencies, and adapting conclusions as new information becomes available.
+
+I believe technology should strengthen human judgment without replacing accountability.
+
+**Progress, not perfection.**
 
 [Project Json](https://github.com/MJPhelps86/project-json)
