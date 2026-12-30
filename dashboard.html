@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>LAB-001 | Project Json</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1170px;background:#0b131d;color:#eef4fa;padding:32px 4%;font:15px/1.5 system-ui}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #304052}b,small,code,strong,td:first-child,td:last-child{font:13px monospace;color:#71e0c7}
+b,strong{letter-spacing:1.5px;text-transform:uppercase}span,p,footer,th,code{color:#a4b6c9}h1{margin:24px 0 0;font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px}
+p{margin:4px 0 16px}a{display:inline-block;padding:9px 13px;border:1px solid #486071;border-radius:6px;text-decoration:none;color:inherit;margin:0 7px 6px 0;font-weight:600;font-size:14px}
+a:first-child{background:#71e0c7;color:#09151f}a:hover{outline:2px solid white}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:18px 0 10px}
+article,.table{background:#121f2d;border:1px solid #2b3c4f;border-radius:10px;overflow:auto}
+article{padding:20px;overflow-wrap:anywhere}strong{color:#ffcb75;margin-right:12px}.high{color:#ff968a}h3{font-size:17px;margin:12px 0 5px}
+h2{font-size:20px}label{cursor:pointer;color:#bccee2}input{accent-color:#71e0c7}main:has(input:checked) .other{display:none}
+table{width:100%;white-space:nowrap;text-align:left;border-collapse:collapse;font-size:14px}th,td{padding:10px 13px;border-bottom:1px solid #263647}th{background:#192a3b;font-weight:500}tr:hover{background:#203549}footer{font-size:13px;margin-top:18px;overflow-wrap:anywhere}
+</style>
+<header><b>Project Json &nbsp; / &nbsp; Command Center</b><span>Offline snapshot · Synthetic evidence</span></header>
+<div class="line"><div><h1>Authentication triage</h1><p>LAB-001 &nbsp; / &nbsp; $count events &nbsp; / &nbsp; $total alerts</p></div><div>$exports</div></div>
+<section>$cards</section>
+<main><div class="line"><h2>Event timeline</h2><label><input type="checkbox"> Only events linked to alerts ($linked)</label></div>
+<div class="table"><table><thead><tr><th>ID</th><th>Time (UTC)</th><th>Activity</th><th>Account</th><th>Host</th><th>Source</th><th>Rule</th></tr></thead><tbody>$rows</tbody></table></div></main>
+<footer><small>SHA-256 matched manifest at build</small> &nbsp; <code>$digest</code><p>$limits</p></footer>
+</html>

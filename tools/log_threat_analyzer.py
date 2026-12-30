@@ -1,6 +1,6 @@
 """
 Project: Project Json
-Module: security_log_analyzer.py
+Module: log_threat_analyzer.py
 
 Description:
 Simple log analysis utility that scans log entries for known threat indicators
@@ -22,6 +22,7 @@ Output:
 [ALERT] keyword match -> unauthorized
 
 Author: Mike Phelps
+"""
 
 # simple log keyword scanner for Project Json
 class JsonThreatAnalyzer:

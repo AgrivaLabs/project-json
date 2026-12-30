@@ -37,5 +37,9 @@ jobs:
       - name: Run forensic validation tests
         run: python -m unittest discover -s tests -v
 
+      - name: Test Command Center and keyword analyzer
+        working-directory: .
+        run: python -m unittest discover -s tests -v
+
       - name: Reproduce forensic investigation
         run: python -m forensic_triage evidence/auth_events.jsonl --manifest evidence/manifest.json --out run-output
